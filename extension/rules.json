@@ -1,0 +1,53 @@
+[
+  {
+    "id": 1,
+    "priority": 1,
+    "action": { "type": "block" },
+    "condition": {
+      "requestDomains": [
+        "2mdn.net",
+        "adnxs.com",
+        "adsrvr.org",
+        "amazon-adsystem.com",
+        "casalemedia.com",
+        "criteo.com",
+        "criteo.net",
+        "doubleclick.net",
+        "googleadservices.com",
+        "googlesyndication.com",
+        "imasdk.googleapis.com",
+        "indexww.com",
+        "openx.net",
+        "opgg.beer",
+        "our.gg",
+        "outbrain.com",
+        "pubmatic.com",
+        "rubiconproject.com",
+        "smartadserver.com",
+        "taboola.com",
+        "vdo.ai",
+        "vntsm.com"
+      ],
+      "initiatorDomains": ["op.gg"],
+      "resourceTypes": [
+        "script",
+        "image",
+        "media",
+        "sub_frame",
+        "xmlhttprequest",
+        "ping",
+        "other"
+      ]
+    }
+  },
+  {
+    "id": 2,
+    "priority": 1,
+    "action": { "type": "block" },
+    "condition": {
+      "regexFilter": "^https?://([^/]+\\.)?(googletagmanager\\.com|google-analytics\\.com)/.*",
+      "initiatorDomains": ["op.gg"],
+      "resourceTypes": ["script", "xmlhttprequest", "ping"]
+    }
+  }
+]

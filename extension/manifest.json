@@ -1,0 +1,50 @@
+{
+  "manifest_version": 3,
+  "name": "OP.GG 轻量去广告",
+  "version": "1.1.0",
+  "description": "拦截 OP.GG 广告请求并清理广告占位，减少网页内存和 CPU 占用。",
+  "permissions": [
+    "storage",
+    "declarativeNetRequest"
+  ],
+  "host_permissions": [
+    "*://*.op.gg/*"
+  ],
+  "action": {
+    "default_title": "OP.GG 轻量去广告",
+    "default_popup": "popup.html"
+  },
+  "background": {
+    "service_worker": "service-worker.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "*://op.gg/*",
+        "*://*.op.gg/*"
+      ],
+      "js": ["anti-detection.js"],
+      "run_at": "document_start",
+      "world": "MAIN",
+      "all_frames": true
+    },
+    {
+      "matches": [
+        "*://op.gg/*",
+        "*://*.op.gg/*"
+      ],
+      "js": ["content.js"],
+      "run_at": "document_start",
+      "all_frames": true
+    }
+  ],
+  "declarative_net_request": {
+    "rule_resources": [
+      {
+        "id": "opgg_ads",
+        "enabled": true,
+        "path": "rules.json"
+      }
+    ]
+  }
+}
